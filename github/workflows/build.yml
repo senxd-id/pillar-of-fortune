@@ -9,14 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unzip source
+        run: unzip -q PillarOfFortune-source.zip -d work
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
       - name: Build
         run: mvn -B clean package
+        working-directory: work/PillarOfFortune
       - uses: actions/upload-artifact@v4
         with:
           name: PillarOfFortune-jar
-          path: target/PillarOfFortune.jar
+          path: work/PillarOfFortune/target/PillarOfFortune.jar
